@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CYBER DRIFT 3D | Neon Synthwave Highway</title>
+  <!-- Google Fonts: Orbitron & Rajdhani -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Three.js from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><script>
+// Simple upgrade system
+const upgrades = [
+  {id: 'speed', name: 'Speed Boost', desc: '+20% Max Speed'},
+  {id: 'nitro', name: 'Nitro Capacity', desc: '+30% Nitro'},
+  {id: 'camera', name: 'Camera Upgrade', desc: 'Better camera view'},
+  {id: 'fly', name: 'Fly Upgrade', desc: 'Lift car off ground'}
+];
+function renderUpgrades(){
+  const grid = document.getElementById('upgradeGrid');
+  upgrades.forEach(up=>{
+    const card = document.createElement('div');
+    card.className='upgrade-card';
+    card.dataset.upgrade=up.id;
+    card.textContent = up.name + ' (' + up.desc + ')';
+    grid.appendChild(card);
+  });
+  grid.addEventListener('click', e=>{
+    const card = e.target.closest('.upgrade-card');
+    if(!card) return;
+    applyUpgrade(card.dataset.upgrade);
+    card.style.opacity='0.5';
+    card.style.pointerEvents='none';
+  });
+}
+function applyUpgrade(type){
+  if(type==='speed'){
+    const maxSpeedElem=document.getElementById('maxSpeed');
+    if(maxSpeedElem){
+      let val=parseFloat(maxSpeedElem.textContent);
+      val*=1.2;
+      maxSpeedElem.textContent = Math.round(val) + ' KM/H';
+    }
+  } else if(type==='nitro'){
+    const nitroFill=document.getElementById('nitroFill');
+    if(nitroFill){
+      nitroFill.style.transform = 'scaleX(1.3)';
+    }
+  } else if(type==='camera'){
+    const camBtn=document.getElementById('camToggleBtn');
+    if(camBtn){
+      camBtn.title='Toggle Camera (C) - Upgraded';
+      camBtn.firstElementChild.style.color='#ff0';
+    }
+  } else if(type==='fly'){
+    // Flight upgrade – lift the car and set a flag
+    if(window.game && window.game.car){
+      window.game.car.position.y += 5;
+      window.game.isFlying = true;
+    }
+  }
+}
+
+function receiveChatMessage(msg){
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-message';
+  msgDiv.textContent = msg;
+  document.getElementById('chatMessages').appendChild(msgDiv);
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+// Initialize upgrades when garage opens
+const openGarageBtn=document.getElementById('openGarageBtn');
+if(openGarageBtn){
+  openGarageBtn.addEventListener('click',()=>{
+    setTimeout(renderUpgrades, 100); // delay to ensure garage DOM is visible
+  });
+}
+</script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"><script>
+// Simple upgrade system
+const upgrades = [
+  {id: 'speed', name: 'Speed Boost', desc: '+20% Max Speed'},
+  {id: 'nitro', name: 'Nitro Capacity', desc: '+30% Nitro'},
+  {id: 'camera', name: 'Camera Upgrade', desc: 'Better camera view'},
+  {id: 'fly', name: 'Fly Upgrade', desc: 'Lift car off ground'}
+];
+function renderUpgrades(){
+  const grid = document.getElementById('upgradeGrid');
+  upgrades.forEach(up=>{
+    const card = document.createElement('div');
+    card.className='upgrade-card';
+    card.dataset.upgrade=up.id;
+    card.textContent = up.name + ' (' + up.desc + ')';
+    grid.appendChild(card);
+  });
+  grid.addEventListener('click', e=>{
+    const card = e.target.closest('.upgrade-card');
+    if(!card) return;
+    applyUpgrade(card.dataset.upgrade);
+    card.style.opacity='0.5';
+    card.style.pointerEvents='none';
+  });
+}
+function applyUpgrade(type){
+  if(type==='speed'){
+    const maxSpeedElem=document.getElementById('maxSpeed');
+    if(maxSpeedElem){
+      let val=parseFloat(maxSpeedElem.textContent);
+      val*=1.2;
+      maxSpeedElem.textContent = Math.round(val) + ' KM/H';
+    }
+  } else if(type==='nitro'){
+    const nitroFill=document.getElementById('nitroFill');
+    if(nitroFill){
+      nitroFill.style.transform = 'scaleX(1.3)';
+    }
+  } else if(type==='camera'){
+    const camBtn=document.getElementById('camToggleBtn');
+    if(camBtn){
+      camBtn.title='Toggle Camera (C) - Upgraded';
+      camBtn.firstElementChild.style.color='#ff0';
+    }
+  } else if(type==='fly'){
+    // Flight upgrade – lift the car and set a flag
+    if(window.game && window.game.car){
+      window.game.car.position.y += 5;
+      window.game.isFlying = true;
+    }
+  }
+}
+
+function receiveChatMessage(msg){
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-message';
+  msgDiv.textContent = msg;
+  document.getElementById('chatMessages').appendChild(msgDiv);
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+// Initialize upgrades when garage opens
+const openGarageBtn=document.getElementById('openGarageBtn');
+if(openGarageBtn){
+  openGarageBtn.addEventListener('click',()=>{
+    setTimeout(renderUpgrades, 100); // delay to ensure garage DOM is visible
+  });
+}
+</script>
+  <!-- PeerJS for Online Multiplayer -->
+  <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"><script>
+// Simple upgrade system
+const upgrades = [
+  {id: 'speed', name: 'Speed Boost', desc: '+20% Max Speed'},
+  {id: 'nitro', name: 'Nitro Capacity', desc: '+30% Nitro'},
+  {id: 'camera', name: 'Camera Upgrade', desc: 'Better camera view'},
+  {id: 'fly', name: 'Fly Upgrade', desc: 'Lift car off ground'}
+];
+function renderUpgrades(){
+  const grid = document.getElementById('upgradeGrid');
+  upgrades.forEach(up=>{
+    const card = document.createElement('div');
+    card.className='upgrade-card';
+    card.dataset.upgrade=up.id;
+    card.textContent = up.name + ' (' + up.desc + ')';
+    grid.appendChild(card);
+  });
+  grid.addEventListener('click', e=>{
+    const card = e.target.closest('.upgrade-card');
+    if(!card) return;
+    applyUpgrade(card.dataset.upgrade);
+    card.style.opacity='0.5';
+    card.style.pointerEvents='none';
+  });
+}
+function applyUpgrade(type){
+  if(type==='speed'){
+    const maxSpeedElem=document.getElementById('maxSpeed');
+    if(maxSpeedElem){
+      let val=parseFloat(maxSpeedElem.textContent);
+      val*=1.2;
+      maxSpeedElem.textContent = Math.round(val) + ' KM/H';
+    }
+  } else if(type==='nitro'){
+    const nitroFill=document.getElementById('nitroFill');
+    if(nitroFill){
+      nitroFill.style.transform = 'scaleX(1.3)';
+    }
+  } else if(type==='camera'){
+    const camBtn=document.getElementById('camToggleBtn');
+    if(camBtn){
+      camBtn.title='Toggle Camera (C) - Upgraded';
+      camBtn.firstElementChild.style.color='#ff0';
+    }
+  } else if(type==='fly'){
+    // Flight upgrade – lift the car and set a flag
+    if(window.game && window.game.car){
+      window.game.car.position.y += 5;
+      window.game.isFlying = true;
+    }
+  }
+}
+
+function receiveChatMessage(msg){
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-message';
+  msgDiv.textContent = msg;
+  document.getElementById('chatMessages').appendChild(msgDiv);
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+// Initialize upgrades when garage opens
+const openGarageBtn=document.getElementById('openGarageBtn');
+if(openGarageBtn){
+  openGarageBtn.addEventListener('click',()=>{
+    setTimeout(renderUpgrades, 100); // delay to ensure garage DOM is visible
+  });
+}
+</script>
+  <link rel="stylesheet" href="style.css?v=8" />
+<style>
+.chat-overlay {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 300px;
+  max-height: 250px;
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  font-family: Arial, sans-serif;
+  z-index: 1000;
+}
+.chat-overlay.hidden { display: none; }
+.chat-messages { flex: 1; overflow-y: auto; margin-bottom: 8px; }
+.chat-message { margin: 2px 0; }
+.chat-input-row { display: flex; }
+.chat-input-row input { flex: 1; padding: 4px; border: none; border-radius: 4px; }
+.chat-input-row button { margin-left: 4px; padding: 4px 8px; border: none; background: #0ff; color: #000; border-radius: 4px; cursor: pointer; }
+<style>
+.upgrade-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.upgrade-card {
+  background: rgba(0,0,0,0.6);
+  border: 1px solid #0ff;
+  border-radius: 4px;
+  padding: 6px 8px;
+  cursor: pointer;
+  color: #0ff;
+}
+.upgrade-card:hover {
+  background: rgba(0,0,0,0.8);
+}
+</style>
+.police-alert { display:block; position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: rgba(255,0,0,0.8); color:#fff; padding:4px 8px; border-radius:4px; font-weight:bold; z-index:1001; }
+.police-alert { display:block; }
+<style>
+.upgrade-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.upgrade-card {
+  background: rgba(0,0,0,0.6);
+  border: 1px solid #0ff;
+  border-radius: 4px;
+  padding: 6px 8px;
+  cursor: pointer;
+  color: #0ff;
+}
+.upgrade-card:hover {
+  background: rgba(0,0,0,0.8);
+}
+</style>
+</head>
+<body>
+
+  <!-- WebGL Canvas Container -->
+  <div id="game-canvas-container"></div>
+    <!-- Flame effect for forward acceleration -->
+    <div id="flameEffect" class="flame"></div>
+
+  <!-- HUD (HEADS-UP DISPLAY) -->
+  <div id="hud" class="hud-layer hidden">
+    <!-- Top Bar: Scores & Distance -->
+    <div class="hud-top">
+      <div class="hud-box score-box">
+        <span class="hud-label">SCORE</span>
+        <span id="scoreDisplay" class="hud-value glow-cyan">0</span>
+      </div>
+      <div class="hud-box coins-box">
+        <span class="hud-label">🪙 COINS</span>
+        <span id="coinsDisplay" class="hud-value glow-yellow">0</span>
+      </div>
+      <div class="hud-box multiplier-box">
+        <span class="hud-label">MULTIPLIER</span>
+        <span id="multiplierDisplay" class="hud-value glow-pink">x1.0</span>
+      </div>
+      <div class="hud-box highscore-box">
+        <span class="hud-label">BEST</span>
+        <span id="highScoreDisplay" class="hud-value glow-yellow">0</span>
+      </div>
+    </div>
+
+    <!-- TUNNEL HUD NOTIFICATION -->
+    <div id="tunnelAlert" class="tunnel-alert hidden">
+      <span class="tunnel-alert-icon">⚡</span>
+      <span class="tunnel-alert-text">CYBER TUNNEL // ROOF ACTIVE</span>
+    </div>
+
+    <!-- Speedometer & Nitro Bar (Bottom Center) -->
+    <div class="hud-bottom">
+      <!-- Nitro Meter -->
+      <div class="nitro-container">
+        <div class="nitro-label-row">
+          <span>NITRO BOOST</span>
+          <span id="nitroStateText">[READY - SPACE]</span>
+        </div>
+        <div class="nitro-track">
+          <div id="nitroFill" class="nitro-bar"></div>
+        </div>
+      </div>
+
+      <!-- Digital Speedometer -->
+      <div class="speedometer">
+        <div class="speed-number">
+          <span id="speedDisplay">120</span>
+          <span class="speed-unit">KM/H</span>
+        </div>
+        <div class="speed-gauge">
+          <div id="speedBar" class="speed-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Controls & Sound (Top Right) -->
+    <div class="hud-controls-hint">
+      <button id="soundToggleBtn" class="icon-btn" title="Toggle Synthwave Music">
+        <i id="soundIcon" data-lucide="volume-2"></i>
+      </button>
+      <button id="camToggleBtn" class="icon-btn" title="Toggle Camera (C)">
+        <i data-lucide="video"></i>
+      </button>
+      <!-- Profile button -->
+      <button id="profileBtn" class="icon-btn" title="Edit Avatar">
+        <i data-lucide="user"></i>
+      </button>
+      <div class="player-info">
+        <img id="avatarImg" class="avatar-hud" src="assets/default-avatar.png" alt="Avatar">
+        <span id="playerNameDisplay" class="player-name">Player</span>
+      </div>
+    </div>
+
+    <!-- P2 HUD (bottom-left, only visible in LOCAL MP mode) -->
+    <div id="p2Hud" class="p2-hud hidden">
+      <span class="p2-hud-label">P2 SCORE</span>
+      <span id="p2ScoreDisplay" class="p2-hud-value">0</span>
+      <span class="p2-hud-label">P2 NITRO</span>
+      <div class="p2-nitro-track"><div id="p2NitroFill" class="p2-nitro-bar"></div></div>
+    </div>
+
+    <!-- TOP NITRO CAR BUTTON -->
+    <div class="top-nitro-wrapper">
+      <button id="touchNitro" class="car-pod-btn pod-nitro" title="Turbo Nitro (Space)">
+        <div class="pod-car-body nitro-body">
+          <div class="pod-light"></div>
+          <div class="pod-wheel front"></div>
+          <div class="pod-wheel rear"></div>
+          <span class="pod-label">🚀 NITRO [SPACE]</span>
+          <div class="pod-flame"></div>
+        </div>
+      </button>
+    </div>
+
+    <!-- CAR-SHAPED STEERING BUTTONS (BOTTOM SIDES) -->
+    <div id="touchControls" class="touch-controls">
+      <!-- Left Steering Car -->
+      <button id="touchLeft" class="car-pod-btn pod-left" title="Steer Left">
+        <div class="pod-car-body">
+          <div class="pod-light"></div>
+          <div class="pod-wheel front"></div>
+          <div class="pod-wheel rear"></div>
+          <span class="pod-label">◀ LEFT</span>
+        </div>
+      </button>
+
+      <!-- Right Steering Car -->
+      <button id="touchRight" class="car-pod-btn pod-right" title="Steer Right">
+        <div class="pod-car-body">
+          <div class="pod-light"></div>
+          <div class="pod-wheel front"></div>
+          <div class="pod-wheel rear"></div>
+          <span class="pod-label">RIGHT ▶</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- START / TITLE SCREEN -->
+<div id="policeAlert" class="police-alert hidden">🚔 POLICE CHASE IN PROGRESS</div>
+  <div id="startScreen" class="overlay-screen active">
+    <div class="screen-card">
+      <div class="cyber-badge">SYNTHWAVE ARCADE 3D</div>
+      <h1 class="game-title">CYBER<span class="highlight">DRIFT</span></h1>
+      <p class="game-tagline">Navigate the infinite neon highway. Dodge traffic, grab golden coins, and hit the nitro.</p>
+
+      <div class="controls-guide">
+        <div class="control-key-item">
+          <div class="keys">
+            <span class="key">A</span><span class="key">D</span> or <span class="key">←</span><span class="key">→</span>
+          </div>
+          <span class="key-desc">Steer / Lane Shift</span>
+        </div>
+        <div class="control-key-item">
+          <div class="keys">
+            <span class="key">W</span> or <span class="key">↑</span>
+          </div>
+          <span class="key-desc">Accelerate</span>
+        </div>
+        <div class="control-key-item">
+          <div class="keys">
+            <span class="key">S</span> or <span class="key">↓</span>
+          </div>
+          <span class="key-desc">Brake</span>
+        </div>
+        <div class="control-key-item">
+          <div class="keys">
+            <span class="key wide">SPACE</span>
+          </div>
+          <span class="key-desc">Nitro Turbo Boost</span>
+        </div>
+        <div class="control-key-item">
+          <div class="keys">
+            <span class="key">C</span>
+          </div>
+          <span class="key-desc">Switch Camera View</span>
+        </div>
+      </div>
+
+      <!-- GARAGE BUTTON -->
+      <button id="openGarageBtn" class="garage-open-btn">🔧 GARAGE</button>
+<button id="challengeModeBtn" class="challenge-btn">⚔️ CHALLENGE MODE</button>
+
+      <!-- MULTIPLAYER BUTTONS -->
+      <button id="openLocalMPBtn" class="mp-btn">🎮 LOCAL MULTIPLAYER</button>
+      <button id="openOnlineBtn" class="online-btn">🌐 ONLINE RACE</button>
+
+      <!-- CAR-SHAPED IGNITION BUTTON -->
+      <button id="startBtn" class="car-button start-car pulse">
+        <div class="car-chassis">
+          <!-- Front Headlights -->
+          <div class="car-headlight left"></div>
+          <div class="car-headlight right"></div>
+          <div class="car-splitter"></div>
+
+          <!-- Front Wheels -->
+          <div class="car-wheel fl"></div>
+          <div class="car-wheel fr"></div>
+
+          <!-- Cockpit / Windshield with Button Text -->
+          <div class="car-cockpit">
+            <span class="car-btn-label">IGNITION</span>
+            <span class="car-btn-sub">[ENTER]</span>
+          </div>
+
+          <!-- Rear Wheels -->
+          <div class="car-wheel rl"></div>
+          <div class="car-wheel rr"></div>
+
+          <!-- Rear Wing & Twin Exhaust Flames -->
+          <div class="car-spoiler"></div>
+          <div class="car-taillight left"></div>
+          <div class="car-taillight right"></div>
+          <div class="car-exhausts">
+            <div class="flame flame-l"></div>
+            <div class="flame flame-r"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- GAME OVER SCREEN -->
+  <div id="gameOverScreen" class="overlay-screen hidden">
+    <div class="screen-card crash-card">
+      <div class="danger-badge">VEHICLE COMPROMISED</div>
+      <h2 class="game-over-title">SYSTEM CRASH</h2>
+      
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-label">FINAL SCORE</span>
+          <span id="finalScore" class="stat-num glow-cyan">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">MAX SPEED</span>
+          <span id="maxSpeed" class="stat-num glow-pink">0 KM/H</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">COINS COLLECTED</span>
+          <span id="shardsCollected" class="stat-num glow-yellow">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">DISTANCE</span>
+          <span id="distanceTraveled" class="stat-num glow-green">0 M</span>
+        </div>
+      </div>
+
+      <div id="newHighScoreNotice" class="new-highscore hidden">
+        ★ NEW ALL-TIME RECORD! ★
+      </div>
+
+      <!-- CAR-SHAPED RESTART BUTTON -->
+      <button id="restartBtn" class="car-button restart-car">
+        <div class="car-chassis">
+          <div class="car-headlight left"></div>
+          <div class="car-headlight right"></div>
+          <div class="car-splitter"></div>
+
+          <div class="car-wheel fl"></div>
+          <div class="car-wheel fr"></div>
+
+          <div class="car-cockpit">
+            <span class="car-btn-label">RESTART</span>
+            <span class="car-btn-sub">[SPACE]</span>
+          </div>
+
+          <div class="car-wheel rl"></div>
+          <div class="car-wheel rr"></div>
+
+          <div class="car-spoiler"></div>
+          <div class="car-taillight left"></div>
+          <div class="car-taillight right"></div>
+          <div class="car-exhausts">
+            <div class="flame flame-l"></div>
+            <div class="flame flame-r"></div>
+          </div>
+        </div>
+      </button>
+
+      <!-- GARAGE FROM GAME OVER -->
+      <button id="garageFromGameoverBtn" class="garage-open-btn garage-gameover-btn">🔧 VISIT GARAGE</button>
+    </div>
+  </div>
+
+  <!-- GARAGE SCREEN OVERLAY -->
+  <div id="garageScreen" class="overlay-screen hidden">
+    <div class="screen-card garage-card">
+      <div class="garage-header">
+        <div class="garage-badge">PIT LANE WORKSHOP</div>
+        <h2 class="garage-title">🔧 GARAGE</h2>
+      </div>
+      <div class="garage-coins-row">
+        <span class="garage-coin-icon">🪙</span>
+        <span class="garage-coin-label">TOTAL COINS:</span>
+        <span id="garageCoinCount" class="garage-coin-value">0</span>
+      </div>
+      <div id="upgradeGrid" class="upgrade-grid"></div>
+      <button id="closeGarageBtn" class="garage-close-btn">← BACK TO PIT LANE</button>
+    </div>
+  </div>
+
+  <!-- MULTIPLAYER MODE SCREEN -->
+  <div id="multiplayerScreen" class="overlay-screen hidden">
+    <div class="screen-card mp-screen-card">
+      <div class="cyber-badge">MULTIPLAYER HQ</div>
+      <h2 class="game-title" style="font-size:32px;margin-bottom:16px;">MULTI<span class="highlight">PLAYER</span></h2>
+
+      <!-- Tab Row -->
+      <div class="mp-tab-row">
+        <button class="mp-tab-btn active" id="tabLocal" type="button" onclick="window.game && window.game.switchMPTab('local')">🎮 LOCAL</button>
+        <button class="mp-tab-btn" id="tabOnline" type="button" onclick="window.game && window.game.switchMPTab('online')">🌐 ONLINE</button>
+      </div>
+
+      <!-- LOCAL TAB -->
+      <div id="mpLocalPanel" class="mp-panel">
+        <div class="controls-guide" style="text-align:left;">
+          <div class="control-key-item">
+            <span style="color:#00f3ff;font-family:'Orbitron',monospace;font-size:11px;font-weight:800;">PLAYER 1</span>
+            <div class="keys"><span class="key">A</span><span class="key">W</span><span class="key">S</span><span class="key">D</span> + <span class="key wide">SPACE</span></div>
+          </div>
+          <div class="control-key-item">
+            <span style="color:#ff007f;font-family:'Orbitron',monospace;font-size:11px;font-weight:800;">PLAYER 2</span>
+            <div class="keys"><span class="key">←</span><span class="key">↑</span><span class="key">↓</span><span class="key">→</span> + <span class="key">ENTER</span></div>
+          </div>
+          <div class="control-key-item" style="justify-content:center;margin-top:6px;">
+            <span style="color:#8b9bb4;font-size:13px;">Both cars share one screen. First to crash loses!</span>
+          </div>
+        </div>
+        <button id="startLocalRaceBtn" class="mp-btn" type="button" style="margin-top:4px;" onclick="window.game && window.game.startLocalMultiplayer()">🎮 START LOCAL RACE</button>
+      </div>
+
+      <!-- ONLINE TAB -->
+      <div id="mpOnlinePanel" class="mp-panel hidden">
+        <p style="color:#9cb1ce;font-size:13px;margin-bottom:14px;line-height:1.5;">
+          ⚠️ Online requires internet — both players must open the game in a browser.
+          Share your room code with your opponent.
+        </p>
+        <div style="display:flex;gap:10px;margin-bottom:16px;">
+          <button id="hostRoomBtn" class="mp-btn" type="button" style="flex:1;" onclick="window.game && window.game.onlineRace && window.game.onlineRace.hostRoom()">📡 HOST ROOM</button>
+          <button id="joinRoomBtn" class="online-btn" type="button" style="flex:1;" onclick="window.game && window.game.doJoinRoom()">🔗 JOIN ROOM</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <input id="roomCodeInput" class="room-code-input" type="text" maxlength="4" placeholder="ROOM CODE" />
+        </div>
+        <div class="room-code-display" id="roomCodeDisplay" style="display:none;"></div>
+        <p id="onlineStatusText" class="online-status-text">Enter a code to join, or host a new room.</p>
+      </div>
+
+      <button id="closeMpBtn" class="garage-close-btn" type="button" style="margin-top:16px;" onclick="window.game && window.game.closeMPScreen()">← BACK</button>
+    </div>
+  </div>
+
+  <!-- WINNER OVERLAY (shown over game canvas) -->
+  <div id="winnerOverlay" class="winner-overlay hidden">
+    <div class="winner-text" id="winnerText">🏆 P1 WINS!</div>
+  </div>
+
+  <!-- Avatar Customization Modal -->
+<div id="profileModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Customize Your Avatar</h2>
+    <canvas id="avatarCanvas" width="128" height="128"></canvas>
+    <div class="avatar-controls">
+      <label>Hair style:
+        <select id="hairStyleSelect">
+          <option value="short">Short</option>
+          <option value="long">Long</option>
+          <option value="mohawk">Mohawk</option>
+        <option value="bald">Bald</option>
+<option value="ponytail">Ponytail</option>
+<option value="afro">Afro</option>
+<option value="braids">Braids</option>
+</select>
+      </label>
+      <label>Hair color: <input type="color" id="hairColorPicker"></label>
+      <label>Skin color: <input type="color" id="skinColorPicker"></label>
+      <label>Eye color: <input type="color" id="eyeColorPicker"></label>
+      <label>Name: <input type="text" id="playerNameInput"></label>
+    </div>
+    <button id="saveProfileBtn" class="modal-save">Save</button>
+  </div>
+</div>
+<!-- Audio & Game Scripts -->
+  <script src="audio.js?v=3"><script>
+// Simple upgrade system
+const upgrades = [
+  {id: 'speed', name: 'Speed Boost', desc: '+20% Max Speed'},
+  {id: 'nitro', name: 'Nitro Capacity', desc: '+30% Nitro'},
+  {id: 'camera', name: 'Camera Upgrade', desc: 'Better camera view'},
+  {id: 'fly', name: 'Fly Upgrade', desc: 'Lift car off ground'}
+];
+function renderUpgrades(){
+  const grid = document.getElementById('upgradeGrid');
+  upgrades.forEach(up=>{
+    const card = document.createElement('div');
+    card.className='upgrade-card';
+    card.dataset.upgrade=up.id;
+    card.textContent = up.name + ' (' + up.desc + ')';
+    grid.appendChild(card);
+  });
+  grid.addEventListener('click', e=>{
+    const card = e.target.closest('.upgrade-card');
+    if(!card) return;
+    applyUpgrade(card.dataset.upgrade);
+    card.style.opacity='0.5';
+    card.style.pointerEvents='none';
+  });
+}
+function applyUpgrade(type){
+  if(type==='speed'){
+    const maxSpeedElem=document.getElementById('maxSpeed');
+    if(maxSpeedElem){
+      let val=parseFloat(maxSpeedElem.textContent);
+      val*=1.2;
+      maxSpeedElem.textContent = Math.round(val) + ' KM/H';
+    }
+  } else if(type==='nitro'){
+    const nitroFill=document.getElementById('nitroFill');
+    if(nitroFill){
+      nitroFill.style.transform = 'scaleX(1.3)';
+    }
+  } else if(type==='camera'){
+    const camBtn=document.getElementById('camToggleBtn');
+    if(camBtn){
+      camBtn.title='Toggle Camera (C) - Upgraded';
+      camBtn.firstElementChild.style.color='#ff0';
+    }
+  } else if(type==='fly'){
+    // Flight upgrade – lift the car and set a flag
+    if(window.game && window.game.car){
+      window.game.car.position.y += 5;
+      window.game.isFlying = true;
+    }
+  }
+}
+
+function receiveChatMessage(msg){
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-message';
+  msgDiv.textContent = msg;
+  document.getElementById('chatMessages').appendChild(msgDiv);
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+// Initialize upgrades when garage opens
+const openGarageBtn=document.getElementById('openGarageBtn');
+if(openGarageBtn){
+  openGarageBtn.addEventListener('click',()=>{
+    setTimeout(renderUpgrades, 100); // delay to ensure garage DOM is visible
+  });
+}
+</script>
+  <script src="multiplayer.js?v=3"><script>
+// Simple upgrade system
+const upgrades = [
+  {id: 'speed', name: 'Speed Boost', desc: '+20% Max Speed'},
+  {id: 'nitro', name: 'Nitro Capacity', desc: '+30% Nitro'},
+  {id: 'camera', name: 'Camera Upgrade', desc: 'Better camera view'},
+  {id: 'fly', name: 'Fly Upgrade', desc: 'Lift car off ground'}
+];
+function renderUpgrades(){
+  const grid = document.getElementById('upgradeGrid');
+  upgrades.forEach(up=>{
+    const card = document.createElement('div');
+    card.className='upgrade-card';
+    card.dataset.upgrade=up.id;
+    card.textContent = up.name + ' (' + up.desc + ')';
+    grid.appendChild(card);
+  });
+  grid.addEventListener('click', e=>{
+    const card = e.target.closest('.upgrade-card');
+    if(!card) return;
+    applyUpgrade(card.dataset.upgrade);
+    card.style.opacity='0.5';
+    card.style.pointerEvents='none';
+  });
+}
+function applyUpgrade(type){
+  if(type==='speed'){
+    const maxSpeedElem=document.getElementById('maxSpeed');
+    if(maxSpeedElem){
+      let val=parseFloat(maxSpeedElem.textContent);
+      val*=1.2;
+      maxSpeedElem.textContent = Math.round(val) + ' KM/H';
+    }
+  } else if(type==='nitro'){
+    const nitroFill=document.getElementById('nitroFill');
+    if(nitroFill){
+      nitroFill.style.transform = 'scaleX(1.3)';
+    }
+  } else if(type==='camera'){
+    const camBtn=document.getElementById('camToggleBtn');
+    if(camBtn){
+      camBtn.title='Toggle Camera (C) - Upgraded';
+      camBtn.firstElementChild.style.color='#ff0';
+    }
+  } else if(type==='fly'){
+    // Flight upgrade – lift the car and set a flag
+    if(window.game && window.game.car){
+      window.game.car.position.y += 5;
+      window.game.isFlying = true;
+    }
+  }
+}
+
+function receiveChatMessage(msg){
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-message';
+  msgDiv.textContent = msg;
+  document.getElementById('chatMessages').appendChild(msgDiv);
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+// Initialize upgrades when garage opens
+const openGarageBtn=document.getElementById('openGarageBtn');
+if(openGarageBtn){
+  openGarageBtn.addEventListener('click',()=>{
+    setTimeout(renderUpgrades, 100); // delay to ensure garage DOM is visible
+  });
+}
+</script>
+  <script src="game.js?v=12"><script>
+// Simple upgrade system
+const upgrades = [
+  {id: 'speed', name: 'Speed Boost', desc: '+20% Max Speed'},
+  {id: 'nitro', name: 'Nitro Capacity', desc: '+30% Nitro'},
+  {id: 'camera', name: 'Camera Upgrade', desc: 'Better camera view'},
+  {id: 'fly', name: 'Fly Upgrade', desc: 'Lift car off ground'}
+];
+function renderUpgrades(){
+  const grid = document.getElementById('upgradeGrid');
+  upgrades.forEach(up=>{
+    const card = document.createElement('div');
+    card.className='upgrade-card';
+    card.dataset.upgrade=up.id;
+    card.textContent = up.name + ' (' + up.desc + ')';
+    grid.appendChild(card);
+  });
+  grid.addEventListener('click', e=>{
+    const card = e.target.closest('.upgrade-card');
+    if(!card) return;
+    applyUpgrade(card.dataset.upgrade);
+    card.style.opacity='0.5';
+    card.style.pointerEvents='none';
+  });
+}
+function applyUpgrade(type){
+  if(type==='speed'){
+    const maxSpeedElem=document.getElementById('maxSpeed');
+    if(maxSpeedElem){
+      let val=parseFloat(maxSpeedElem.textContent);
+      val*=1.2;
+      maxSpeedElem.textContent = Math.round(val) + ' KM/H';
+    }
+  } else if(type==='nitro'){
+    const nitroFill=document.getElementById('nitroFill');
+    if(nitroFill){
+      nitroFill.style.transform = 'scaleX(1.3)';
+    }
+  } else if(type==='camera'){
+    const camBtn=document.getElementById('camToggleBtn');
+    if(camBtn){
+      camBtn.title='Toggle Camera (C) - Upgraded';
+      camBtn.firstElementChild.style.color='#ff0';
+    }
+  } else if(type==='fly'){
+    // Flight upgrade – lift the car and set a flag
+    if(window.game && window.game.car){
+      window.game.car.position.y += 5;
+      window.game.isFlying = true;
+    }
+  }
+}
+
+function receiveChatMessage(msg){
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-message';
+  msgDiv.textContent = msg;
+  document.getElementById('chatMessages').appendChild(msgDiv);
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+// Initialize upgrades when garage opens
+const openGarageBtn=document.getElementById('openGarageBtn');
+if(openGarageBtn){
+  openGarageBtn.addEventListener('click',()=>{
+    setTimeout(renderUpgrades, 100); // delay to ensure garage DOM is visible
+  });
+}
+</script>
+  <script src="profile.js"><script>
+// Simple upgrade system
+const upgrades = [
+  {id: 'speed', name: 'Speed Boost', desc: '+20% Max Speed'},
+  {id: 'nitro', name: 'Nitro Capacity', desc: '+30% Nitro'},
+  {id: 'camera', name: 'Camera Upgrade', desc: 'Better camera view'},
+  {id: 'fly', name: 'Fly Upgrade', desc: 'Lift car off ground'}
+];
+function renderUpgrades(){
+  const grid = document.getElementById('upgradeGrid');
+  upgrades.forEach(up=>{
+    const card = document.createElement('div');
+    card.className='upgrade-card';
+    card.dataset.upgrade=up.id;
+    card.textContent = up.name + ' (' + up.desc + ')';
+    grid.appendChild(card);
+  });
+  grid.addEventListener('click', e=>{
+    const card = e.target.closest('.upgrade-card');
+    if(!card) return;
+    applyUpgrade(card.dataset.upgrade);
+    card.style.opacity='0.5';
+    card.style.pointerEvents='none';
+  });
+}
+function applyUpgrade(type){
+  if(type==='speed'){
+    const maxSpeedElem=document.getElementById('maxSpeed');
+    if(maxSpeedElem){
+      let val=parseFloat(maxSpeedElem.textContent);
+      val*=1.2;
+      maxSpeedElem.textContent = Math.round(val) + ' KM/H';
+    }
+  } else if(type==='nitro'){
+    const nitroFill=document.getElementById('nitroFill');
+    if(nitroFill){
+      nitroFill.style.transform = 'scaleX(1.3)';
+    }
+  } else if(type==='camera'){
+    const camBtn=document.getElementById('camToggleBtn');
+    if(camBtn){
+      camBtn.title='Toggle Camera (C) - Upgraded';
+      camBtn.firstElementChild.style.color='#ff0';
+    }
+  } else if(type==='fly'){
+    // Flight upgrade – lift the car and set a flag
+    if(window.game && window.game.car){
+      window.game.car.position.y += 5;
+      window.game.isFlying = true;
+    }
+  }
+}
+
+function receiveChatMessage(msg){
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-message';
+  msgDiv.textContent = msg;
+  document.getElementById('chatMessages').appendChild(msgDiv);
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+// Initialize upgrades when garage opens
+const openGarageBtn=document.getElementById('openGarageBtn');
+if(openGarageBtn){
+  openGarageBtn.addEventListener('click',()=>{
+    setTimeout(renderUpgrades, 100); // delay to ensure garage DOM is visible
+  });
+}
+</script>
+  <script>lucide.createIcons();<script>
+// Simple upgrade system
+const upgrades = [
+  {id: 'speed', name: 'Speed Boost', desc: '+20% Max Speed'},
+  {id: 'nitro', name: 'Nitro Capacity', desc: '+30% Nitro'},
+  {id: 'camera', name: 'Camera Upgrade', desc: 'Better camera view'},
+  {id: 'fly', name: 'Fly Upgrade', desc: 'Lift car off ground'}
+];
+function renderUpgrades(){
+  const grid = document.getElementById('upgradeGrid');
+  upgrades.forEach(up=>{
+    const card = document.createElement('div');
+    card.className='upgrade-card';
+    card.dataset.upgrade=up.id;
+    card.textContent = up.name + ' (' + up.desc + ')';
+    grid.appendChild(card);
+  });
+  grid.addEventListener('click', e=>{
+    const card = e.target.closest('.upgrade-card');
+    if(!card) return;
+    applyUpgrade(card.dataset.upgrade);
+    card.style.opacity='0.5';
+    card.style.pointerEvents='none';
+  });
+}
+function applyUpgrade(type){
+  if(type==='speed'){
+    const maxSpeedElem=document.getElementById('maxSpeed');
+    if(maxSpeedElem){
+      let val=parseFloat(maxSpeedElem.textContent);
+      val*=1.2;
+      maxSpeedElem.textContent = Math.round(val) + ' KM/H';
+    }
+  } else if(type==='nitro'){
+    const nitroFill=document.getElementById('nitroFill');
+    if(nitroFill){
+      nitroFill.style.transform = 'scaleX(1.3)';
+    }
+  } else if(type==='camera'){
+    const camBtn=document.getElementById('camToggleBtn');
+    if(camBtn){
+      camBtn.title='Toggle Camera (C) - Upgraded';
+      camBtn.firstElementChild.style.color='#ff0';
+    }
+  } else if(type==='fly'){
+    // Flight upgrade – lift the car and set a flag
+    if(window.game && window.game.car){
+      window.game.car.position.y += 5;
+      window.game.isFlying = true;
+    }
+  }
+}
+
+function receiveChatMessage(msg){
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-message';
+  msgDiv.textContent = msg;
+  document.getElementById('chatMessages').appendChild(msgDiv);
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+// Initialize upgrades when garage opens
+const openGarageBtn=document.getElementById('openGarageBtn');
+if(openGarageBtn){
+  openGarageBtn.addEventListener('click',()=>{
+    setTimeout(renderUpgrades, 100); // delay to ensure garage DOM is visible
+  });
+}
+</script>
+<div id="chatOverlay" class="chat-overlay hidden">
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Type a message..." />
+    <button id="chatSendBtn">Send</button>
+  </div>
+</div>
+<script>
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'm' || e.key === 'M') {
+    const overlay = document.getElementById('chatOverlay');
+    overlay.classList.toggle('hidden');
+  }
+});
+document.getElementById('chatSendBtn').addEventListener('click', sendMessage);
+document.getElementById('chatInput').addEventListener('keydown', function(e){
+  if(e.key === 'Enter') sendMessage();
+});
+function sendMessage(){
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if(msg){
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'chat-message';
+    msgDiv.textContent = msg;
+    document.getElementById('chatMessages').appendChild(msgDiv);
+    input.value = '';
+    const msgs = document.getElementById('chatMessages');
+    msgs.scrollTop = msgs.scrollHeight;
+    // Send to opponent if multiplayer is active
+    if (window.game && window.game.onlineRace) {
+      window.game.onlineRace.sendChat(msg);
+    }
+function receiveChatMessage(msg){
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-message';
+  msgDiv.textContent = msg;
+  document.getElementById('chatMessages').appendChild(msgDiv);
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+  }
+}
+<script>
+// Simple upgrade system
+const upgrades = [
+  {id: 'speed', name: 'Speed Boost', desc: '+20% Max Speed'},
+  {id: 'nitro', name: 'Nitro Capacity', desc: '+30% Nitro'},
+  {id: 'camera', name: 'Camera Upgrade', desc: 'Better camera view'},
+  {id: 'fly', name: 'Fly Upgrade', desc: 'Lift car off ground'}
+];
+function renderUpgrades(){
+  const grid = document.getElementById('upgradeGrid');
+  upgrades.forEach(up=>{
+    const card = document.createElement('div');
+    card.className='upgrade-card';
+    card.dataset.upgrade=up.id;
+    card.textContent = up.name + ' (' + up.desc + ')';
+    grid.appendChild(card);
+  });
+  grid.addEventListener('click', e=>{
+    const card = e.target.closest('.upgrade-card');
+    if(!card) return;
+    applyUpgrade(card.dataset.upgrade);
+    card.style.opacity='0.5';
+    card.style.pointerEvents='none';
+  });
+}
+function applyUpgrade(type){
+  if(type==='speed'){
+    const maxSpeedElem=document.getElementById('maxSpeed');
+    if(maxSpeedElem){
+      let val=parseFloat(maxSpeedElem.textContent);
+      val*=1.2;
+      maxSpeedElem.textContent = Math.round(val) + ' KM/H';
+    }
+  } else if(type==='nitro'){
+    const nitroFill=document.getElementById('nitroFill');
+    if(nitroFill){
+      nitroFill.style.transform = 'scaleX(1.3)';
+    }
+  } else if(type==='camera'){
+    const camBtn=document.getElementById('camToggleBtn');
+    if(camBtn){
+      camBtn.title='Toggle Camera (C) - Upgraded';
+      camBtn.firstElementChild.style.color='#ff0';
+    }
+  } else if(type==='fly'){
+    // Flight upgrade – lift the car and set a flag
+    if(window.game && window.game.car){
+      window.game.car.position.y += 5;
+      window.game.isFlying = true;
+    }
+  }
+}
+
+function receiveChatMessage(msg){
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-message';
+  msgDiv.textContent = msg;
+  document.getElementById('chatMessages').appendChild(msgDiv);
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+// Initialize upgrades when garage opens
+const openGarageBtn=document.getElementById('openGarageBtn');
+if(openGarageBtn){
+  openGarageBtn.addEventListener('click',()=>{
+    setTimeout(renderUpgrades, 100); // delay to ensure garage DOM is visible
+  });
+}
+</script>
+<audio id="policeSiren" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4c0c78ce71.mp3?filename=siren-8791.mp3" preload="auto" loop style="display:none"></audio>
+<script>
+// Police chase logic – activated when speed exceeds 150 km/h
+(function(){
+  const speedElem = document.getElementById('speedDisplay');
+  const siren = document.getElementById('policeSiren');
+  let police = null;
+  function spawnPolice(){
+    if (police) return;
+    if (!window.THREE || !window.game || !window.game.scene || !window.game.player) return;
+    const geom = new THREE.BoxGeometry(2,1,4);
+    const mat = new THREE.MeshStandardMaterial({color: 0x0000ff});
+    police = new THREE.Mesh(geom, mat);
+    // Position police a bit behind the player
+    const playerPos = window.game.player.position.clone();
+    police.position.set(playerPos.x + 10, playerPos.y, playerPos.z + 10);
+    window.game.scene.add(police);
+    siren.currentTime = 0;
+    siren.play();
+    document.getElementById('policeAlert').classList.remove('hidden');
+  }
+  function updatePolice(){
+    if (!police) return;
+    const playerPos = window.game.player.position;
+    // Simple chase by interpolating towards player
+    police.position.lerp(playerPos, 0.02);
+    // Collision detection (distance threshold)
+    if (police.position.distanceTo(playerPos) < 2){
+      siren.pause();
+      // Restart the game – simplest is to reload the page
+      window.location.reload();
+    }
+function receiveChatMessage(msg){
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-message';
+  msgDiv.textContent = msg;
+  document.getElementById('chatMessages').appendChild(msgDiv);
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+  }
+  setInterval(() => {
+    const speed = parseFloat(speedElem.textContent);
+    if (speed > 150) spawnPolice();
+    updatePolice();
+    if (police) {
+      document.getElementById('policeAlert').classList.remove('hidden');
+    } else {
+      document.getElementById('policeAlert').classList.add('hidden');
+    }
+function receiveChatMessage(msg){
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-message';
+  msgDiv.textContent = msg;
+  document.getElementById('chatMessages').appendChild(msgDiv);
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+  }, 200);
+})();
+<script>
+// Simple upgrade system
+const upgrades = [
+  {id: 'speed', name: 'Speed Boost', desc: '+20% Max Speed'},
+  {id: 'nitro', name: 'Nitro Capacity', desc: '+30% Nitro'},
+  {id: 'camera', name: 'Camera Upgrade', desc: 'Better camera view'},
+  {id: 'fly', name: 'Fly Upgrade', desc: 'Lift car off ground'}
+];
+function renderUpgrades(){
+  const grid = document.getElementById('upgradeGrid');
+  upgrades.forEach(up=>{
+    const card = document.createElement('div');
+    card.className='upgrade-card';
+    card.dataset.upgrade=up.id;
+    card.textContent = up.name + ' (' + up.desc + ')';
+    grid.appendChild(card);
+  });
+  grid.addEventListener('click', e=>{
+    const card = e.target.closest('.upgrade-card');
+    if(!card) return;
+    applyUpgrade(card.dataset.upgrade);
+    card.style.opacity='0.5';
+    card.style.pointerEvents='none';
+  });
+}
+function applyUpgrade(type){
+  if(type==='speed'){
+    const maxSpeedElem=document.getElementById('maxSpeed');
+    if(maxSpeedElem){
+      let val=parseFloat(maxSpeedElem.textContent);
+      val*=1.2;
+      maxSpeedElem.textContent = Math.round(val) + ' KM/H';
+    }
+  } else if(type==='nitro'){
+    const nitroFill=document.getElementById('nitroFill');
+    if(nitroFill){
+      nitroFill.style.transform = 'scaleX(1.3)';
+    }
+  } else if(type==='camera'){
+    const camBtn=document.getElementById('camToggleBtn');
+    if(camBtn){
+      camBtn.title='Toggle Camera (C) - Upgraded';
+      camBtn.firstElementChild.style.color='#ff0';
+    }
+  } else if(type==='fly'){
+    // Flight upgrade – lift the car and set a flag
+    if(window.game && window.game.car){
+      window.game.car.position.y += 5;
+      window.game.isFlying = true;
+    }
+  }
+}
+
+function receiveChatMessage(msg){
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-message';
+  msgDiv.textContent = msg;
+  document.getElementById('chatMessages').appendChild(msgDiv);
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+// Initialize upgrades when garage opens
+const openGarageBtn=document.getElementById('openGarageBtn');
+if(openGarageBtn){
+  openGarageBtn.addEventListener('click',()=>{
+    setTimeout(renderUpgrades, 100); // delay to ensure garage DOM is visible
+  });
+}
+</script>
+</body>
+</html>
